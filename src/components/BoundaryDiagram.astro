@@ -1,0 +1,108 @@
+---
+---
+
+<figure class="diagram-frame">
+  <svg viewBox="0 0 920 390" role="img" aria-labelledby="diag-full-title diag-full-desc">
+    <title id="diag-full-title">End-to-End Reference Containment and Telemetry Topology</title>
+    <desc id="diag-full-desc">
+      Untrusted input enters the Agent Orchestrator, which launches one ephemeral isolated sandbox per rollout running on agent-sandbox, Kata Containers, gVisor, Firecracker, or OpenShell. The sandbox holds zero secrets and sends all outbound calls through an outer credential-brokering proxy enforcing default-deny egress, IMDS blocks, and tenant-scoped MCP and RAG ACLs. Out-of-band eBPF syscall collectors, proxy audit logs, and OpenTelemetry spans converge in a unified rollout telemetry bus evaluated by a statistical drift and verifier-integrity engine wired to CI/CD gates and runtime alerting.
+    </desc>
+    <defs>
+      <linearGradient id="glass-node" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1a2a3f" stop-opacity="0.92" />
+        <stop offset="100%" stop-color="#09111c" stop-opacity="0.96" />
+      </linearGradient>
+      <linearGradient id="glass-sandbox" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0f2940" stop-opacity="0.92" />
+        <stop offset="100%" stop-color="#081320" stop-opacity="0.96" />
+      </linearGradient>
+      <linearGradient id="glass-telemetry" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0b2926" stop-opacity="0.92" />
+        <stop offset="100%" stop-color="#071317" stop-opacity="0.96" />
+      </linearGradient>
+      <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+      </marker>
+      <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+      </marker>
+    </defs>
+
+    <!-- Untrusted Input -->
+    <rect x="18" y="64" width="142" height="92" rx="12" fill="#211218" stroke="#f87171" stroke-width="1.4" />
+    <text x="32" y="88" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="9.5" fill="#fda4af" font-weight="600">UNTRUSTED</text>
+    <text x="32" y="110" font-family="Space Grotesk Variable, system-ui, sans-serif" font-size="13" fill="#eef4fa" font-weight="700">Task / Web /</text>
+    <text x="32" y="128" font-family="Space Grotesk Variable, system-ui, sans-serif" font-size="13" fill="#eef4fa" font-weight="700">RAG Content</text>
+    <text x="32" y="145" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="9.5" fill="#fda4af">indirect injection</text>
+
+    <!-- Orchestrator -->
+    <rect x="196" y="64" width="148" height="92" rx="12" fill="url(#glass-node)" stroke="#4e6d87" stroke-width="1.4" />
+    <text x="210" y="88" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="9.5" fill="#9fb0be" font-weight="600">CONTROL PLANE</text>
+    <text x="210" y="110" font-family="Space Grotesk Variable, system-ui, sans-serif" font-size="13" fill="#eef4fa" font-weight="700">Orchestrator</text>
+    <text x="210" y="130" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="9.5" fill="#9fb0be">rollout_id · tenant_id</text>
+    <text x="210" y="145" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="9.5" fill="#9fb0be">OTel turn spans</text>
+
+    <!-- Isolated Sandbox -->
+    <rect x="380" y="42" width="196" height="136" rx="12" fill="url(#glass-sandbox)" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 3" />
+    <text x="396" y="66" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="9.5" fill="#38bdf8" font-weight="600">B1: ISOLATED SANDBOX</text>
+    <text x="396" y="88" font-family="Space Grotesk Variable, system-ui, sans-serif" font-size="13.5" fill="#eef4fa" font-weight="700">1 Sandbox / Rollout</text>
+    <text x="396" y="109" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="10" fill="#bccbd9">agent-sandbox · Kata 4.x</text>
+    <text x="396" y="125" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="10" fill="#bccbd9">Firecracker · gVisor</text>
+    <text x="396" y="141" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="10" fill="#bccbd9">RO rootfs · seccomp-bpf</text>
+    <text x="396" y="162" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="10" fill="#fda4af" font-weight="600">ZERO AMBIENT SECRETS</text>
+
+    <!-- Outer Proxy -->
+    <rect x="614" y="42" width="164" height="136" rx="12" fill="url(#glass-node)" stroke="#3b82f6" stroke-width="1.8" />
+    <text x="628" y="66" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="9.5" fill="#7dd3fc" font-weight="600">B2 + B3: OUTER PROXY</text>
+    <text x="628" y="88" font-family="Space Grotesk Variable, system-ui, sans-serif" font-size="13.5" fill="#eef4fa" font-weight="700">Credential Broker</text>
+    <text x="628" y="109" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="10" fill="#bccbd9">Task-scoped tokens</text>
+    <text x="628" y="125" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="10" fill="#bccbd9">Default-deny egress</text>
+    <text x="628" y="141" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="10" fill="#bccbd9">Block IMDS / RFC1918</text>
+    <text x="628" y="162" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="10" fill="#34d399" font-weight="600">TLS + HOST ALLOWLIST</text>
+
+    <!-- External APIs -->
+    <rect x="808" y="64" width="96" height="92" rx="12" fill="url(#glass-node)" stroke="#4e6d87" stroke-width="1.4" />
+    <text x="820" y="92" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="9.5" fill="#9fb0be">UPSTREAM</text>
+    <text x="820" y="114" font-family="Space Grotesk Variable, system-ui, sans-serif" font-size="12.5" fill="#eef4fa" font-weight="700">MCP / APIs</text>
+    <text x="820" y="132" font-family="Space Grotesk Variable, system-ui, sans-serif" font-size="12.5" fill="#eef4fa" font-weight="700">&amp; RAG ACL</text>
+
+    <!-- Primary Dataflow Arrows -->
+    <line x1="160" y1="110" x2="194" y2="110" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-b)" />
+    <line x1="344" y1="110" x2="378" y2="110" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-b)" />
+    <line x1="576" y1="110" x2="612" y2="110" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-b)" />
+    <line x1="778" y1="110" x2="806" y2="110" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-b)" />
+
+    <!-- Out-of-band Telemetry Plane -->
+    <line x1="270" y1="156" x2="270" y2="232" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-g)" />
+    <line x1="478" y1="178" x2="478" y2="232" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-g)" />
+    <line x1="696" y1="178" x2="696" y2="232" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-g)" />
+
+    <text x="278" y="210" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="9.5" fill="#34d399">OTel spans</text>
+    <text x="486" y="210" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="9.5" fill="#34d399">eBPF ground truth</text>
+    <text x="704" y="210" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="9.5" fill="#34d399">proxy audit logs</text>
+
+    <!-- Telemetry Bus -->
+    <rect x="196" y="234" width="582" height="54" rx="10" fill="url(#glass-telemetry)" stroke="#34d399" stroke-width="1.5" />
+    <text x="487" y="257" text-anchor="middle" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="11" fill="#34d399" font-weight="700">UNIFIED ROLLOUT TELEMETRY BUS (TAMPER-RESISTANT / OUT-OF-BAND)</text>
+    <text x="487" y="276" text-anchor="middle" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="10" fill="#bccbd9">Joined on rollout_id · syscall/execve · egress DNS/SNI · tool args · verifier outputs</text>
+
+    <!-- Arrow to Engine -->
+    <line x1="487" y1="288" x2="487" y2="312" stroke="#34d399" stroke-width="1.6" marker-end="url(#arr-g)" />
+
+    <!-- Drift & Verifier Engine -->
+    <rect x="196" y="314" width="340" height="56" rx="10" fill="url(#glass-sandbox)" stroke="#38bdf8" stroke-width="1.4" />
+    <text x="366" y="337" text-anchor="middle" font-family="Space Grotesk Variable, system-ui, sans-serif" font-size="12.5" fill="#eef4fa" font-weight="700">Statistical Drift &amp; Verifier-Integrity Engine</text>
+    <text x="366" y="356" text-anchor="middle" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="10" fill="#bccbd9">Reward-hacking checks · ASR + Wilson 95% CI</text>
+
+    <line x1="536" y1="342" x2="578" y2="342" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr-b)" />
+
+    <!-- CI/CD Gate -->
+    <rect x="580" y="314" width="198" height="56" rx="10" fill="url(#glass-node)" stroke="#4e6d87" stroke-width="1.4" />
+    <text x="679" y="337" text-anchor="middle" font-family="Space Grotesk Variable, system-ui, sans-serif" font-size="12.5" fill="#eef4fa" font-weight="700">CI/CD &amp; Runtime Gate</text>
+    <text x="679" y="356" text-anchor="middle" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="10" fill="#bccbd9">Alert · Block PR · Kill rollout</text>
+  </svg>
+  <figcaption class="diagram-caption">
+    Figure — Reference runtime containment and out-of-band telemetry control plane.
+    Optional hardware attestation layer (CPU+GPU TEEs: AMD SEV-SNP / Intel TDX + NVIDIA Hopper/Blackwell/Rubin) wraps inference and KMS key release for regulated workloads.
+  </figcaption>
+</figure>

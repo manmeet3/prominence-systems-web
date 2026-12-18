@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Services & Pricing — Prominence Systems"
+  description="Fixed-fee agentic security engagements: Tier 0 Attack Surface Teardown, Tier 1 Architecture & Isolation Audit, Tier 2 Adversarial Red-Team & Containment Sprint, and Tier 3 Continuous Runtime Assurance."
+  canonicalPath="/services"
+>
+  <section class="hero" style="padding-block-end: 2.5rem;">
+    <div class="container">
+      <span class="eyebrow">Fixed-Fee Offerings</span>
+      <h1>Services &amp; Engagement Ladder</h1>
+      <p class="lead">
+        Every engagement is fixed-scope, fixed-fee, and artifact-driven—delivered async-first under a Human-in-Command model. No hourly billing, no daily standups, and no commodity compliance questionnaires.
+      </p>
+      <div class="hero-meta">
+        <span>Standard list prices shown below</span>
+        <span>&bull;</span>
+        <span>Founding Client Program available (3 capped slots)</span>
+        <span>&bull;</span>
+        <span>Background IP license included</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <article id="tier-0" class="tier-card featured">
+        <div class="tier-header">
+          <div>
+            <span class="card-index">Tier 0 &bull; Lead Diagnostic / Qualification</span>
+            <h2 style="margin-block: 0.25rem 0;">Agentic Runtime &amp; Attack Surface Teardown</h2>
+          </div>
+          <div class="tier-price">
+            $0 / $1,500
+            <span>Complimentary if qualified</span>
+          </div>
+        </div>
+        <p>
+          <strong>Complimentary for qualified Seed&ndash;Series B teams shipping production agents</strong> (otherwise $1,500 standard teardown fee, 100% credited toward Tier 1 or Tier 2 if signed within 30 days).
+        </p>
+        <ul class="card-list">
+          <li><strong>Format:</strong> 45-minute live architecture walkthrough + concise 1-page technical memo (~2 hours total).</li>
+          <li><strong>Deliverable:</strong> Tailored teardown of your public docs, OpenAPI/MCP schemas, or staging architecture identifying the <strong>top 3 concrete execution-boundary failures</strong> (credential exposure paths, unisolated runtimes, egress/cross-tenant RAG channels, or missing trajectory verification).</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/contact">Request Tier 0 Teardown</a>
+        </div>
+      </article>
+
+      <article id="tier-1" class="tier-card">
+        <div class="tier-header">
+          <div>
+            <span class="card-index">Tier 1 &bull; 1&ndash;2 Weeks &bull; The Wedge</span>
+            <h2 style="margin-block: 0.25rem 0;">Agentic Architecture &amp; Isolation Audit</h2>
+          </div>
+          <div class="tier-price">
+            $6,500
+            <span>Standard List &bull; Base Scope</span>
+          </div>
+        </div>
+        <p>
+          Built to diagnose blast radius, hand engineering a crisp target architecture, and unblock enterprise InfoSec reviews fast. Upgrading to Tier 2 within 30 days applies a <strong>$2,500 credit</strong> toward your sprint.
+        </p>
+        <ul class="card-list">
+          <li><strong>Agentic Threat Model &amp; 4-Boundary Blast-Radius Map:</strong> End-to-end STRIDE-for-Agents trust-boundary analysis spanning sandbox isolation, MCP/tool write permissions, outer-proxy credential brokering &amp; IAM scoping, and RAG/memory/egress perimeters.</li>
+          <li><strong>Target Isolation &amp; Telemetry Blueprint:</strong> Stack-specific reference architecture removing ambient secrets from sandboxes, specifying kernel/microVM containment where untrusted execution exists, and designing OpenTelemetry + proxy/eBPF trajectory logging.</li>
+          <li><strong>Prioritized Engineering Remediation Backlog:</strong> Ticket-ready GitHub/Linear issues ranked by exploitability, blast radius, and effort.</li>
+          <li><strong>Enterprise-Ready &ldquo;AI Security Architecture Brief&rdquo;:</strong> A crisp 2&ndash;4 page customer-facing summary ready to hand to enterprise prospects and InfoSec reviewers (<a href="/research/sample-architecture-brief">inspect redacted format</a>).</li>
+        </ul>
+
+        <div class="addon-box">
+          <span class="card-index">Optional Paid Specialization Add-Ons (Billed at List Price)</span>
+          <div class="addon-grid">
+            <div class="addon-item">
+              <h3 style="font-size: 1rem;">Add-On A: Confidential AI / GPU TEE Addendum &mdash; <span class="mono">+$3,500</span></h3>
+              <p style="font-size: 0.9rem; margin-block-end: 0;">
+                +1 week. Hardware-attested inference topology (AMD SEV-SNP / Intel TDX + NVIDIA Hopper/Blackwell/Rubin on AWS/Azure), composite CPU+GPU remote attestation, enclave-bound KMS key release, and KV-cache side-channel / latency trade-offs.
+              </p>
+            </div>
+            <div class="addon-item">
+              <h3 style="font-size: 1rem;">Add-On B: RL / Verifier-Integrity Addendum &mdash; <span class="mono">+$3,000</span></h3>
+              <p style="font-size: 0.9rem; margin-block-end: 0;">
+                +1 week. One-sandbox-per-rollout isolation audit, environment-tampering analysis, and reward-hacking / specification-gaming threat model for RL rollout fleets or autonomous coding agents.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article id="tier-2" class="tier-card">
+        <div class="tier-header">
+          <div>
+            <span class="card-index">Tier 2 &bull; 3&ndash;4 Weeks &bull; Flagship Sprint</span>
+            <h2 style="margin-block: 0.25rem 0;">Adversarial Red-Team &amp; Containment Sprint</h2>
+          </div>
+          <div class="tier-price">
+            $16,000
+            <span>Standard List &bull; One Hardening Track</span>
+          </div>
+        </div>
+        <p>
+          Empirical multi-turn testing against staging agents, paired with an automated CI/CD regression harness and concrete hardening pull requests in your selected track.
+        </p>
+        <ul class="card-list">
+          <li><strong>Hands-On Multi-Turn Adversarial Red-Team &amp; PoCs:</strong> Live testing for indirect prompt injection and tool-call hijacking, credential/IAM escalation, cross-tenant RAG/memory/egress exfiltration, and (where applicable) sandbox escape or verifier tampering—delivered with replay traces and severity scoring.</li>
+          <li><strong>Automated CI/CD Trajectory &amp; Adversarial Eval Suite:</strong> Repeatable harness measuring Attack Success Rate (ASR) with Wilson confidence intervals, deterministic tool/canary oracles, OpenTelemetry/proxy trajectory hooks, and CI/CD pass/fail gates so future model or prompt edits cannot silently regress security.</li>
+          <li><strong>One Focused Hardening Track (Selected in Tier 0 / Tier 1):</strong></li>
+        </ul>
+
+        <div class="addon-box">
+          <div class="addon-grid" style="margin-block-start: 0;">
+            <div class="addon-item">
+              <h3 style="font-size: 1rem;">Track A &mdash; B2B SaaS, MCP &amp; Data Perimeter</h3>
+              <p style="font-size: 0.9rem; margin-block-end: 0;">
+                Reference PRs for outer-proxy credential brokering (short-lived, task-scoped tokens), least-privilege MCP/tool IAM policy enforcement, and cross-tenant RAG ACL + default-deny egress allowlists.
+              </p>
+            </div>
+            <div class="addon-item">
+              <h3 style="font-size: 1rem;">Track B &mdash; Sandbox / Code / Browser Runtime</h3>
+              <p style="font-size: 0.9rem; margin-block-end: 0;">
+                Reference PRs plugging into <code>kubernetes-sigs/agent-sandbox</code>, Kata Containers 4.x, gVisor, Firecracker, or NVIDIA OpenShell with eBPF/seccomp profiles, default-deny egress proxy, outer-proxy credential injection, and rollout telemetry collection.
+              </p>
+            </div>
+          </div>
+          <p class="muted" style="font-size: 0.85rem; margin-block: 0.85rem 0;">
+            Need both Track A and Track B? Add the second track via a scoped <strong style="color: var(--text);">+$6,000&ndash;$8,000 Change Request Order</strong> or follow-on sprint.
+          </p>
+        </div>
+      </article>
+
+      <article id="tier-3" class="tier-card">
+        <div class="tier-header">
+          <div>
+            <span class="card-index">Tier 3 &bull; Monthly (3-Month Min) &bull; Async-First</span>
+            <h2 style="margin-block: 0.25rem 0;">Continuous Runtime Assurance &amp; Eval Retainer</h2>
+          </div>
+          <div class="tier-price">
+            $4,500 / mo
+            <span>Standard List &bull; 3-Month Minimum</span>
+          </div>
+        </div>
+        <ul class="card-list">
+          <li><strong>Async Runtime Policy &amp; PR Security Reviews:</strong> Automated + principal-reviewed checks on new agent tools, MCP servers, sandbox configs, egress rules, and cloud permission changes before merge.</li>
+          <li><strong>Monthly Adversarial &amp; Trajectory Eval Expansion:</strong> Continuous expansion of CI/CD trajectory, drift, and verifier-integrity eval packs as capabilities and foundation models evolve.</li>
+          <li><strong>Executive Architectural Defense:</strong> Up to 1&ndash;2 customer or CISO technical architecture calls per month defending your isolation and telemetry posture during enterprise deals (strictly architectural defense, never commodity questionnaire administration).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="callout">
+        <span class="eyebrow">Limited Availability &bull; 3 Slots Total</span>
+        <h2>Founding Client Program</h2>
+        <p class="lead">
+          For the first three teams partnering with Prominence Systems, base Tiers 1&ndash;3 are eligible for a <strong>~30% Founding Client Credit</strong> applied directly against the Standard List Prices above (specialty Tier 1 add-ons remain at list price).
+        </p>
+        <p style="max-inline-size: 64ch;">
+          Eligibility requires three lightweight give-get terms: (1) permission to publish a sanitized, anonymized technical case study, (2) good-faith effort for two warm peer introductions if thrilled with the deliverables, and (3) a 20-minute product discovery debrief on continuous containment and telemetry pain points. Request Founding Client eligibility during your Tier 0 Teardown.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/contact">Check Slot Availability via Tier 0</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How Engagements Operate</span>
+        <h2>Clean legal, payment, and IP boundaries</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Payment Schedule</h3>
+          <p>Tier 1 (+ add-ons): 100% upfront (or 50/50 split). Tier 2: 50% upfront to reserve sprint dates, 50% on delivery. Tier 3: monthly in advance, Net 15.</p>
+        </article>
+        <article class="card">
+          <h3>Work Product vs. Background IP</h3>
+          <p>You own all client-specific threat models, exploit reports, and bespoke repo PRs. Embedded reusable harnesses and policies remain Prominence Systems Background IP with a perpetual internal-use license to you.</p>
+        </article>
+        <article class="card">
+          <h3>Async-First Cadence</h3>
+          <p>Written architecture memos, recorded PoC replays, and ticket-ready PRs keep engineering flow unbroken. Live calls are reserved for scoping, kickoff, final readout, and Tier 3 architectural defense.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

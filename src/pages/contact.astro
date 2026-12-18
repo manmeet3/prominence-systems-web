@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+---
+
+<BaseLayout
+  title="Contact & Tier 0 Intake — Prominence Systems"
+  description="Request a Tier 0 Agentic Runtime & Attack Surface Teardown or Tier 1 Architecture & Isolation Audit. Async-first response within 1 business day."
+  canonicalPath="/contact"
+  includeTurnstile={Boolean(turnstileSiteKey)}
+>
+  <section class="hero" style="padding-block-end: 2.25rem;">
+    <div class="container">
+      <span class="eyebrow">Intake &amp; Booking</span>
+      <h1>Request a Tier 0 Teardown</h1>
+      <p class="lead">
+        Share a brief snapshot of what you are shipping and what triggered the review. Direct, async-first reply within one business day—no unsolicited sequences or SDR handoffs.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container contact-grid">
+      <div class="form-card">
+        <form id="contact-form" action="/api/contact" method="POST" aria-labelledby="intake-heading">
+          <h2 id="intake-heading" style="font-size: 1.35rem; margin-block-end: 1.25rem;">
+            Project Snapshot
+          </h2>
+
+          <!-- Honeypot hidden from real users and assistive tech -->
+          <div aria-hidden="true" style="position: absolute; inset-inline-start: -9999px; inline-size: 1px; block-size: 1px; overflow: hidden;">
+            <label for="company_fax">Leave this field blank</label>
+            <input type="text" id="company_fax" name="company_fax" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              maxlength="120"
+              autocomplete="name"
+              enterkeyhint="next"
+              data-error="name-error"
+            />
+            <div id="name-error" class="error-msg">Please enter your name.</div>
+          </div>
+
+          <div class="field">
+            <label for="email">Work Email <span class="req" aria-hidden="true">*</span></label>
+            <span id="email-hint" class="hint">Format: name@company.com</span>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              maxlength="180"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              aria-describedby="email-hint"
+              data-error="email-error"
+            />
+            <div id="email-error" class="error-msg">Enter a valid email address in the format name@company.com.</div>
+          </div>
+
+          <div class="field">
+            <label for="company">Company / Product URL <span class="req" aria-hidden="true">*</span></label>
+            <span id="company-hint" class="hint">Company name or public docs URL (helps prepare the Tier 0 walkthrough).</span>
+            <input
+              type="text"
+              id="company"
+              name="company"
+              required
+              maxlength="200"
+              autocomplete="organization"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              aria-describedby="company-hint"
+              data-error="company-error"
+            />
+            <div id="company-error" class="error-msg">Please enter your company name or product URL.</div>
+          </div>
+
+          <fieldset class="field-fieldset">
+            <legend>Primary Trigger <span class="req" aria-hidden="true">*</span></legend>
+            <div class="radio-group">
+              <div class="radio-option">
+                <input type="radio" id="trig-infosec" name="trigger" value="Enterprise InfoSec review" required />
+                <label for="trig-infosec">Enterprise InfoSec review / deal blocker</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="trig-launch" name="trigger" value="Write-permission or code-execution launch" />
+                <label for="trig-launch">Write-permission, MCP, or code-execution launch</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="trig-tee" name="trigger" value="Regulated / Confidential AI workload" />
+                <label for="trig-tee">Regulated or Confidential AI / GPU TEE workload</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="trig-hiring" name="trigger" value="Security hiring gap" />
+                <label for="trig-hiring">Security hiring gap ahead of launch or diligence</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="trig-other" name="trigger" value="Other" />
+                <label for="trig-other">Other / general inquiry</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="timeline">Target Timeline <span class="req" aria-hidden="true">*</span></label>
+            <select id="timeline" name="timeline" required data-error="timeline-error">
+              <option value="">Select a target timeline</option>
+              <option value="Immediate (next 2 weeks)">Immediate (next 2 weeks)</option>
+              <option value="This month (2-4 weeks)">This month (2&ndash;4 weeks)</option>
+              <option value="This quarter (1-3 months)">This quarter (1&ndash;3 months)</option>
+              <option value="Exploratory / planning ahead">Exploratory / planning ahead</option>
+            </select>
+            <div id="timeline-error" class="error-msg">Please select a target timeline.</div>
+          </div>
+
+          <div class="field">
+            <label for="notes">Optional Stack Notes</label>
+            <span id="notes-hint" class="hint">MCP servers, RAG/vector DB, code/browser sandboxes, cloud provider (do not include secrets or sensitive customer data).</span>
+            <textarea
+              id="notes"
+              name="notes"
+              maxlength="2000"
+              aria-describedby="notes-hint"
+            ></textarea>
+          </div>
+
+          {turnstileSiteKey && (
+            <div class="turnstile-slot">
+              <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark"></div>
+            </div>
+          )}
+
+          <button id="submit-btn" type="submit" class="btn btn-primary" style="inline-size: 100%;">
+            Send Intake Request
+          </button>
+
+          <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+
+      <aside style="display: grid; gap: 1.25rem;">
+        <div class="card">
+          <span class="card-index">Direct Fallback</span>
+          <h3>Prefer email?</h3>
+          <p>
+            Send a brief note directly—public docs or a high-level component summary are plenty to start:
+          </p>
+          <p style="margin-block-start: 0.25rem;">
+            <a href="mailto:contact@prominence-systems.com?subject=Tier%200%20Teardown%20Request" class="mono">
+              contact@prominence-systems.com
+            </a>
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="card-index">Expectations</span>
+          <h3>What happens next</h3>
+          <ul class="card-list">
+            <li><strong>Response SLA:</strong> 1 business day directly from the Principal Systems Architect.</li>
+            <li><strong>Async-First Scheduling:</strong> No exposed public calendar link. We propose two time slots once fit is confirmed.</li>
+            <li><strong>Mutual NDA Ready:</strong> Available on request prior to sharing private staging architecture or internal repos.</li>
+            <li><strong>Founding Slots:</strong> Mention if you want to check eligibility for the 3-slot Founding Client Program.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script src="/js/contact.js" defer></script>
+</BaseLayout>

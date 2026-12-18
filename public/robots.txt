@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prominence-systems.com/sitemap-index.xml

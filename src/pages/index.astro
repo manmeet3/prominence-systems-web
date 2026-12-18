@@ -1,0 +1,268 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContainmentSimulator from '../components/ContainmentSimulator.astro';
+
+const researchItems = (await getCollection('research')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="Prominence Systems — Verifiable Agentic & Confidential AI Infrastructure"
+  description="Hardware-enforced containment, outer-proxy credential brokering, and continuous behavioral telemetry for production AI agents."
+  canonicalPath="/"
+  includeSimulator={true}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Verifiable Agentic &amp; Confidential AI Infrastructure</span>
+          <h1>
+            Hardware-Enforced <span class="text-gradient">Containment &amp; Telemetry</span> for Autonomous AI
+          </h1>
+          <p class="hero-thesis">
+            Prompt guardrails fail probabilistically. Production agents require deterministic execution boundaries plus statistical intent verification.
+          </p>
+          <p class="lead" style="margin-block-start: 1.05rem;">
+            Execution isolation, outer-proxy credential brokering, MCP/RAG perimeter hardening, and continuous behavioral evals for Seed&ndash;Series B teams shipping production AI agents.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/contact">Request a Tier 0 Teardown</a>
+            <a class="btn btn-secondary" href="/architecture">Reference Architecture</a>
+          </div>
+          <div class="hero-meta">
+            <span>Fixed-fee &amp; async-first</span>
+            <span>&bull;</span>
+            <span>Zero secrets inside sandboxes</span>
+            <span>&bull;</span>
+            <span>Artifact-driven delivery</span>
+          </div>
+        </div>
+
+        <div>
+          <ContainmentSimulator />
+        </div>
+      </div>
+
+      <div class="telemetry-strip" aria-label="Core architectural guarantees">
+        <div class="metric-glass">
+          <span class="metric-val">0 Secrets</span>
+          <span class="metric-label">Ambient credentials never live inside agent sandboxes</span>
+        </div>
+        <div class="metric-glass">
+          <span class="metric-val">1 Sandbox / Rollout</span>
+          <span class="metric-label">Ephemeral Kata, Firecracker, gVisor, or OpenShell isolation</span>
+        </div>
+        <div class="metric-glass">
+          <span class="metric-val">Default-Deny Egress</span>
+          <span class="metric-label">Outer proxy blocks IMDS, RFC1918 &amp; unapproved hosts</span>
+        </div>
+        <div class="metric-glass">
+          <span class="metric-val">Out-of-Band eBPF + OTel</span>
+          <span class="metric-label">Tamper-resistant trajectory &amp; verifier-integrity signals</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why Teams Engage</span>
+        <h2>Three moments where probabilistic guardrails stop being enough</h2>
+        <p>
+          Teams engage Prominence Systems when an agent crosses from a read-only demo into production systems with real credentials, customer data, and enterprise scrutiny.
+        </p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-index">Trigger 01</span>
+          <h3>Enterprise Deal Blocker</h3>
+          <p>
+            Unblock Fortune 500 and regulated InfoSec reviews with verifiable isolation boundaries, concrete architecture briefs, and empirical adversarial test evidence.
+          </p>
+        </article>
+        <article class="card">
+          <span class="card-index">Trigger 02</span>
+          <h3>Write-Permission / Autonomous Launch</h3>
+          <p>
+            Bound blast radius when graduating from read-only chat to autonomous agents with write APIs, MCP tools, browser control, or arbitrary code execution.
+          </p>
+        </article>
+        <article class="card">
+          <span class="card-index">Trigger 03</span>
+          <h3>Security Hiring Gap</h3>
+          <p>
+            Bridge a 3&ndash;6 month Founding Security Engineer search ahead of a GA launch or Series A/B diligence deadline with principal-level execution now.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">4-Boundary Chassis</span>
+        <h2>Where every production agent breaks&mdash;and where we lock it down</h2>
+        <p>
+          Whether you run a multi-tenant B2B SaaS copilot over MCP/RAG or an autonomous code-executing sandbox fleet, containment holds or fails at the same four deterministic boundaries.
+        </p>
+      </div>
+      <div class="grid-4">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M8 9l3 3-3 3M13 15h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="card-index">Boundary 01</span>
+          <h3>Execution / Runtime</h3>
+          <p>
+            One-sandbox-per-rollout isolation over Kata Containers, Firecracker, gVisor, <code>agent-sandbox</code>, or OpenShell with minimal seccomp and read-only rootfs.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3l7 3v5c0 4.8-3 8.3-7 10-4-1.7-7-5.2-7-10V6l7-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M9.5 12l1.8 1.8L15 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="card-index">Boundary 02</span>
+          <h3>Credential &amp; Tool IAM</h3>
+          <p>
+            Zero ambient secrets inside the agent loop. Outer-proxy credential injection with short-lived, task-scoped tokens and least-privilege MCP/OAuth permissions.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="card-index">Boundary 03</span>
+          <h3>Tenant Data &amp; Egress</h3>
+          <p>
+            Default-deny egress proxies blocking IMDS and RFC1918 lateral movement, paired with hard cross-tenant ACL enforcement on RAG and persistent memory.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M3 12h4l2.5-6 4 12 2.5-6H21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="card-index">Boundary 04</span>
+          <h3>Trajectory &amp; Evals</h3>
+          <p>
+            Out-of-band OpenTelemetry, eBPF, and proxy logs joined on <code>rollout_id</code> for multi-turn drift, verifier-integrity, and CI/CD regression gates.
+          </p>
+        </article>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="/architecture">Explore Full Architecture &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Engagement Ladder</span>
+        <h2>Fixed-fee, artifact-first tiers&mdash;no open-ended retainers required</h2>
+        <p>
+          Every engagement ships concrete engineering artifacts designed to reduce blast radius, unblock enterprise buyers, and persist in CI/CD after the sprint ends.
+        </p>
+      </div>
+      <div class="grid-4">
+        <article class="card card-accent">
+          <span class="card-index">Tier 0 &bull; Qualification</span>
+          <h3>Attack Surface Teardown</h3>
+          <p>45-minute walkthrough + 1-page memo pinpointing the top 3 execution-boundary failures in your stack.</p>
+          <div class="card-footer">
+            <a href="/services#tier-0">Details &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="card-index">Tier 1 &bull; 1&ndash;2 Weeks</span>
+          <h3>Architecture &amp; Isolation Audit</h3>
+          <p>STRIDE-for-Agents blast-radius map, target isolation blueprint, ticket-ready backlog, and customer-facing Security Brief.</p>
+          <div class="card-footer">
+            <a href="/services#tier-1">Scope &amp; Add-Ons &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="card-index">Tier 2 &bull; 3&ndash;4 Weeks</span>
+          <h3>Red-Team &amp; Containment Sprint</h3>
+          <p>Reproducible multi-turn PoCs, automated CI/CD trajectory eval suite, and Track A (MCP/RAG) or Track B (MicroVM/eBPF) hardening PRs.</p>
+          <div class="card-footer">
+            <a href="/services#tier-2">Tracks A &amp; B &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="card-index">Tier 3 &bull; Monthly</span>
+          <h3>Continuous Runtime Assurance</h3>
+          <p>Async policy/PR reviews, monthly adversarial &amp; verifier-integrity eval expansion, and executive architectural defense calls.</p>
+          <div class="card-footer">
+            <a href="/services#tier-3">Retainer Scope &rarr;</a>
+          </div>
+        </article>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/services">View Standard Pricing &amp; Founding Program</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Published Research &amp; Artifacts</span>
+        <h2>Systems proof, not generic checklists</h2>
+        <p>
+          Direct architectural blueprints and reference deliverable formats published under the Prominence Systems research practice.
+        </p>
+      </div>
+      <div class="grid-2">
+        {researchItems.map((item) => (
+          <article class={`card ${item.data.featured ? 'card-accent' : ''}`}>
+            <div class="tag-row">
+              <span class="tag tag-accent">{item.data.category}</span>
+              <span class="tag">{item.data.readingTime}</span>
+            </div>
+            <h3>
+              <a href={`/research/${item.id}`} style="color: var(--text); text-decoration: none;">
+                {item.data.title}
+              </a>
+            </h3>
+            <p>{item.data.description}</p>
+            <div class="card-footer">
+              <a href={`/research/${item.id}`}>Read {item.data.artifactLabel} &rarr;</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="callout">
+        <span class="eyebrow">Start With Concrete Signal</span>
+        <h2>Request a Tier 0 Agentic Runtime &amp; Attack Surface Teardown</h2>
+        <p class="lead">
+          Share your public docs, MCP/OpenAPI schema, or high-level staging architecture. You leave with a 1-page memo detailing your top 3 boundary risks and concrete containment fixes&mdash;no sales deck.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/contact">Request Tier 0 Teardown</a>
+          <a class="btn btn-secondary" href="mailto:contact@prominence-systems.com">contact@prominence-systems.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

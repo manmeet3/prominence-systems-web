@@ -1,0 +1,176 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  includeTurnstile?: boolean;
+  includeSimulator?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = '/images/og-default.png',
+  ogType = 'website',
+  includeTurnstile = false,
+  includeSimulator = false,
+} = Astro.props;
+
+const siteOrigin = 'https://prominence-systems.com';
+const normalizedPath =
+  canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '');
+const canonicalUrl = `${siteOrigin}${normalizedPath}`;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`;
+const fullTitle = title.includes('Prominence Systems')
+  ? title
+  : `${title} — Prominence Systems`;
+
+const cfAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/architecture', label: 'Architecture' },
+  { href: '/research', label: 'Research' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Tier 0 Teardown', cta: true },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return normalizedPath === '/';
+  return normalizedPath === href || normalizedPath.startsWith(`${href}/`);
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta name="theme-color" content="#04070c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <meta property="og:site_name" content="Prominence Systems" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Prominence Systems — Hardware-Enforced Containment and Telemetry for Autonomous AI" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {includeTurnstile && import.meta.env.PUBLIC_TURNSTILE_SITE_KEY && (
+      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    )}
+    {cfAnalyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+      ></script>
+    )}
+  </head>
+  <body>
+    <!-- Volumetric Obsidian Aurora + Micro-Grid Backdrop -->
+    <div class="ambient-backdrop" aria-hidden="true">
+      <div class="ambient-grid"></div>
+      <div class="ambient-orb ambient-orb-1"></div>
+      <div class="ambient-orb ambient-orb-2"></div>
+      <div class="ambient-orb ambient-orb-3"></div>
+    </div>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="header-wrap">
+      <header class="site-header">
+        <div class="header-inner">
+          <a class="site-logo" href="/">
+            <picture>
+              <source srcset="/images/logo-mark.webp" type="image/webp" />
+              <img src="/images/logo-mark.png" alt="" width="34" height="34" decoding="async" />
+            </picture>
+            <span class="brand-wordmark">
+              <span class="brand-name">Prominence Systems</span>
+              <span class="brand-sub">Security Research</span>
+            </span>
+          </a>
+
+          <nav class="site-nav" aria-label="Primary">
+            <button
+              class="menu-button"
+              type="button"
+              popovertarget="site-menu"
+              popovertargetaction="toggle"
+              aria-controls="site-menu"
+            >
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span>Menu</span>
+            </button>
+
+            <ul id="site-menu" class="site-menu" popover="auto">
+              {navLinks.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class={link.cta ? 'nav-cta' : undefined}
+                    aria-current={isActive(link.href) ? 'page' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </header>
+    </div>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color: var(--text);">Prominence Systems LLC</strong>
+          <span> &bull; Bothell, WA &bull; </span>
+          <a href="mailto:contact@prominence-systems.com">contact@prominence-systems.com</a>
+        </div>
+        <ul class="footer-links" aria-label="Footer navigation">
+          <li><a href="/services">Services</a></li>
+          <li><a href="/architecture">Architecture</a></li>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/.well-known/security.txt">security.txt</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="/js/nav.js" defer></script>
+    <script src="/js/glass.js" defer></script>
+    {includeSimulator && <script src="/js/simulator.js" defer></script>}
+  </body>
+</html>

@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BoundaryDiagram from '../components/BoundaryDiagram.astro';
+---
+
+<BaseLayout
+  title="Reference Architecture — Prominence Systems"
+  description="Why credentials never live inside agent sandboxes, why one-sandbox-per-rollout isolation matters, how hyperscaler primitives and CPU+GPU TEEs apply, and how OTel + eBPF telemetry bridges identity to intent."
+  canonicalPath="/architecture"
+>
+  <section class="hero" style="padding-block-end: 2.5rem;">
+    <div class="container">
+      <span class="eyebrow">Engineering Philosophy</span>
+      <h1>Reference Containment &amp; Telemetry Architecture</h1>
+      <p class="lead">
+        Prompt filters operate inside the same probabilistic trust domain as the attacker&rsquo;s payload. Deterministic security comes from enforcing execution, credential, egress, and observation boundaries outside the model loop.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <BoundaryDiagram />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose-container prose">
+      <span class="eyebrow">Principle 01</span>
+      <h2>Credentials Never Live Inside the Agent Sandbox</h2>
+      <p>
+        The single highest-leverage failure in production agent deployments is injecting upstream API keys, OAuth refresh tokens, or cloud IAM credentials into the same process environment or container where untrusted model-generated code, browser sessions, or MCP tool payloads execute.
+      </p>
+      <p>
+        Once a secret exists in <code>env</code>, process memory, or an accessible instance metadata endpoint (<code>169.254.169.254</code>), an indirect prompt injection no longer needs a kernel escape—it only needs to trick the agent into printing, encoding, or posting what it can already read.
+      </p>
+      <ul>
+        <li><strong>Outer-Proxy Credential Injection:</strong> The sandbox emits unauthenticated HTTPS requests to an allowlisted external proxy. The proxy validates <code>rollout_id</code>, <code>tenant_id</code>, destination host, HTTP method, and policy scope before attaching short-lived, task-scoped upstream credentials outside the sandbox boundary.</li>
+        <li><strong>Metadata &amp; Lateral Movement Blocks:</strong> Deny link-local IMDS (<code>169.254.169.254/32</code>), cloud metadata DNS names, and RFC1918 private ranges by default at the network/CNI layer—never solely in application code.</li>
+        <li><strong>Scoped Tool Identities:</strong> Decompose broad admin tokens into narrow, expiring capability tokens mapped to a single MCP action or tenant partition.</li>
+      </ul>
+
+      <span class="eyebrow" style="margin-block-start: 2.5rem;">Principle 02</span>
+      <h2>One-Sandbox-Per-Rollout Isolation (Build Above, Never Rebuild)</h2>
+      <p>
+        Shared long-lived containers leak state across runs: cached credentials, poisoned temporary files, mutated dependencies, and modified verifier scripts survive into subsequent tasks. Every autonomous execution or RL rollout should run in a fresh, ephemeral sandbox torn down on completion.
+      </p>
+      <p>
+        We do not rebuild commoditized microVM lifecycle orchestration. Production teams should plug into mature, battle-tested isolation runtimes and layer the thin policy and telemetry control plane above them:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Workload Profile</th>
+              <th>Recommended Runtime Layer</th>
+              <th>Key Kernel / Boundary Controls</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Kubernetes-hosted coding &amp; tool agents</td>
+              <td><code>kubernetes-sigs/agent-sandbox</code> (Kata Containers 4.x / gVisor)</td>
+              <td>Read-only rootfs, minimal seccomp-bpf, dropped caps, NetworkPolicy default-deny</td>
+            </tr>
+            <tr>
+              <td>High-density multi-tenant untrusted execution</td>
+              <td>Firecracker microVMs</td>
+              <td>Hardware virtualization boundary per rollout, dedicated guest kernel, virtualized vsock proxy</td>
+            </tr>
+            <tr>
+              <td>GPU-adjacent / controlled agentic runtimes</td>
+              <td>NVIDIA OpenShell + container/VM containment</td>
+              <td>Policy-enforced egress &amp; filesystem boundaries outside agent process control</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="eyebrow" style="margin-block-start: 2.5rem;">Principle 03</span>
+      <h2>Mapping Hyperscaler Isolation Primitives to Agentic &amp; Confidential AI</h2>
+      <p>
+        Multi-tenant cloud security solved the same core problem two decades ago: how to run mutually untrusted compute near high-value control planes and customer data with bounded blast radius. Those primitives translate directly to autonomous AI:
+      </p>
+      <ul>
+        <li><strong>Hard Blast-Radius Partitioning:</strong> Treat every model invocation consuming external web, email, ticket, or RAG text as untrusted tenant compute. Separate the orchestrator control plane from the tool-execution data plane.</li>
+        <li><strong>Zero-Trust Data Planes for RAG &amp; Memory:</strong> Enforce tenant ACL filtering in the retrieval layer and database engine—not in prompt instructions—and treat persistent agent memory as an untrusted write path susceptible to dormant poisoning.</li>
+        <li><strong>CPU+GPU TEE Composite Attestation (Regulated Workloads):</strong> For proprietary weights or regulated FinTech, HealthTech, and Defense inference, wrap execution in confidential compute (AMD SEV-SNP / Intel TDX paired with NVIDIA Hopper/Blackwell/Rubin TEEs on AWS/Azure). Bind KMS key release strictly to verified composite CPU+GPU attestation measurements so neither cloud operators nor unattested hosts can decrypt weights or prompts, while explicitly modeling KV-cache side-channel and bounce-buffer latency trade-offs.</li>
+      </ul>
+
+      <span class="eyebrow" style="margin-block-start: 2.5rem;">Principle 04</span>
+      <h2>From Identity Verification to Intent Verification</h2>
+      <p>
+        IAM answers <em>who</em> called an API. It cannot tell whether an authenticated agent deviated from the user&rsquo;s intended task after reading a poisoned pull request, email, or web page. Closing that gap requires out-of-band telemetry that an agent inside the sandbox cannot forge or silence.
+      </p>
+      <ul>
+        <li><strong>Correlated Telemetry Bus:</strong> Join application-level OpenTelemetry spans (<code>rollout_id</code>, <code>tenant_id</code>, prompt turn, tool call, verifier output) with out-of-band eBPF syscall/process/network events and outer-proxy DNS/HTTP audit logs.</li>
+        <li><strong>Verifier-Integrity Checks:</strong> In autonomous coding and RL rollout environments, monitor out-of-band filesystem writes to test harnesses, grader configs, and evaluation scripts to catch environment tampering and reward hacking before scores are trusted.</li>
+        <li><strong>Statistical Regression Gates:</strong> Replace brittle binary jailbreak checklists with repeatable multi-turn eval suites reporting Attack Success Rate (ASR) alongside Wilson score confidence intervals—blocking PRs or model swaps when risk regresses.</li>
+      </ul>
+
+      <div class="callout" style="margin-block-start: 2.5rem;">
+        <h3>Want this reference architecture mapped to your stack?</h3>
+        <p>
+          Explore the complete architectural blueprint in <a href="/research/outer-proxy-kernel-containment">Flagship Essay #1</a>, or request a Tier 0 Teardown to inspect the top 3 boundary risks in your live system.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/contact">Request Tier 0 Teardown</a>
+          <a class="btn btn-secondary" href="/research/outer-proxy-kernel-containment">Read Blueprint Essay</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

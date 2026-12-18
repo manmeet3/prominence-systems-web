@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — Prominence Systems"
+  description="The requested page could not be found on prominence-systems.com."
+  canonicalPath="/404"
+>
+  <section class="hero">
+    <div class="container prose-container">
+      <span class="eyebrow">HTTP 404</span>
+      <h1>Page Not Found</h1>
+      <p class="lead">
+        The requested route does not exist on <code>prominence-systems.com</code>.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/">Return Home</a>
+        <a class="btn btn-secondary" href="/research">Browse Research</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

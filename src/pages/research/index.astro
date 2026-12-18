@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entries = (await getCollection('research')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="Research & Technical Proof — Prominence Systems"
+  description="Architectural blueprints and redacted reference deliverables on microVM containment, outer-proxy credential brokering, rollout telemetry, and verifiable agentic infrastructure."
+  canonicalPath="/research"
+>
+  <section class="hero" style="padding-block-end: 2.5rem;">
+    <div class="container">
+      <span class="eyebrow">Prominence Systems Research</span>
+      <h1>Technical Blueprints &amp; Reference Artifacts</h1>
+      <p class="lead">
+        Concrete systems architecture writing and sanitized deliverable formats covering runtime isolation, outer-proxy credential injection, and out-of-band behavioral telemetry. Zero generic checklists.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <div class="grid-2">
+        {entries.map((entry) => (
+          <article class={`card ${entry.data.featured ? 'card-accent' : ''}`}>
+            <div class="tag-row">
+              <span class="tag tag-accent">{entry.data.category}</span>
+              <span class="tag">{entry.data.readingTime}</span>
+              <span class="tag">{entry.data.publishedAt}</span>
+            </div>
+            <h2 style="font-size: 1.35rem; margin-block-start: 0.35rem;">
+              <a href={`/research/${entry.id}`} style="color: var(--text); text-decoration: none;">
+                {entry.data.title}
+              </a>
+            </h2>
+            <p>{entry.data.description}</p>
+            <div class="card-footer">
+              <a class="btn btn-secondary" href={`/research/${entry.id}`}>
+                Open {entry.data.artifactLabel} &rarr;
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="callout">
+        <span class="eyebrow">Practical Follow-Through</span>
+        <h2>See how these patterns map to your production agent</h2>
+        <p class="lead">
+          If you want a 1-page teardown applying this 4-boundary model to your own MCP servers, coding sandboxes, or RAG pipelines, request a Tier 0 walkthrough.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/contact">Request Tier 0 Teardown</a>
+          <a class="btn btn-secondary" href="/services">View Offerings</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

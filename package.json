@@ -1,0 +1,26 @@
+{
+  "name": "prominence-systems-web",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public website for Prominence Systems LLC (prominence-systems.com)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "assets": "node scripts/generate-assets.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "astro": "^5.7.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "sharp": "^0.34.1",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BoundaryDiagram from '../../components/BoundaryDiagram.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('research');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={`${entry.data.title} — Prominence Systems Research`}
+  description={entry.data.description}
+  canonicalPath={`/research/${entry.id}`}
+  ogType="article"
+>
+  <article>
+    <header class="article-header">
+      <div class="container prose-container">
+        <div class="tag-row" style="margin-block-end: 1rem;">
+          <a href="/research" class="tag" style="text-decoration: none;">&larr; Research</a>
+          <span class="tag tag-accent">{entry.data.category}</span>
+          <span class="tag">{entry.data.readingTime}</span>
+        </div>
+        <h1 style="font-size: clamp(1.85rem, 3.6vw, 2.65rem);">{entry.data.title}</h1>
+        <p class="lead" style="margin-block-start: 0.75rem;">{entry.data.subtitle}</p>
+        <div class="article-meta">
+          <span>Published {entry.data.publishedAt}</span>
+          <span>&bull;</span>
+          <span>Prominence Systems LLC</span>
+          {entry.data.updatedAt && (
+            <>
+              <span>&bull;</span>
+              <span>Updated {entry.data.updatedAt}</span>
+            </>
+          )}
+        </div>
+      </div>
+    </header>
+
+    <div class="container" style="margin-block-end: 2rem;">
+      {entry.id === 'outer-proxy-kernel-containment' && (
+        <div class="prose-container" style="max-inline-size: 62rem;">
+          <BoundaryDiagram />
+        </div>
+      )}
+    </div>
+
+    <div class="container prose-container prose" style="padding-block-end: 4rem;">
+      <Content />
+
+      <hr />
+      <div class="callout">
+        <span class="eyebrow">Apply This To Your Stack</span>
+        <h3>Shipping agents with write access, MCP tools, or untrusted code execution?</h3>
+        <p>
+          Start with a <strong>Tier 0 Agentic Runtime &amp; Attack Surface Teardown</strong> (45-min walkthrough + 1-page memo detailing your top 3 boundary failures) or a fixed-fee <strong>Tier 1 Architecture &amp; Isolation Audit</strong>.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/contact">Request Tier 0 Teardown</a>
+          <a class="btn btn-secondary" href="mailto:contact@prominence-systems.com">contact@prominence-systems.com</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

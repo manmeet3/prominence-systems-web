@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About — Prominence Systems"
+  description="Founded by a Principal Systems Architect with 10 years of first-party cloud provider security, a Master's in Data Science, and a background in Neuroscience and Computer Science."
+  canonicalPath="/about"
+>
+  <section class="hero" style="padding-block-end: 2.5rem;">
+    <div class="container">
+      <div style="display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-block-end: 1.25rem;">
+        <picture>
+          <source srcset="/images/logo-mark.webp" type="image/webp" />
+          <img
+            src="/images/logo-mark.png"
+            alt="Prominence Systems emblem"
+            width="64"
+            height="64"
+            style="border-radius: 12px; border: 1px solid var(--border);"
+          />
+        </picture>
+        <span class="eyebrow" style="margin-block-end: 0;">Founder &amp; Practice</span>
+      </div>
+      <h1>Applied AI Runtime &amp; Isolation Engineering</h1>
+      <p class="lead">
+        Prominence Systems LLC is an independent security architecture and systems engineering practice based in Bothell, WA—focused exclusively on hardware-enforced isolation, outer-proxy credential brokering, and behavioral telemetry for autonomous AI systems.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <div class="section-head">
+        <h2>Why This Intersection Matters</h2>
+        <p>
+          Most AI security advice falls into one of two blind spots: treating autonomous agents as ordinary web apps behind regex filters, or applying ML research instincts without distributed-systems threat modeling. Prominence Systems operates at the bridge.
+        </p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-index">10 Years &bull; Cloud Infrastructure</span>
+          <h3>First-Party Cloud Provider Security</h3>
+          <p>
+            A decade of hyperscaler security engineering spanning multi-tenant isolation, hypervisor and sandbox boundaries, control-plane hardening, workload identity, KMS, hardware attestation, and zero-trust data planes.
+          </p>
+        </article>
+        <article class="card">
+          <span class="card-index">M.S. &bull; Statistical Rigor</span>
+          <h3>Data Science &amp; Probabilistic Evals</h3>
+          <p>
+            Master&rsquo;s in Data Science applied to behavioral anomaly detection, baseline drift modeling, Wilson confidence intervals, and reproducible evaluation harnesses rather than binary single-turn tests.
+          </p>
+        </article>
+        <article class="card">
+          <span class="card-index">B.S. &bull; Cognitive Systems</span>
+          <h3>Neuroscience &amp; Computer Science</h3>
+          <p>
+            Treating neural models as probabilistic cognitive systems—mapping naturally to multi-turn trajectory probing, intent verification, and catching goal hijacking before unauthorized tool execution.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose-container prose">
+      <span class="eyebrow">Operating Model</span>
+      <h2>Human-in-Command, Async-First, Artifact-Driven</h2>
+      <p>
+        Every engagement is designed around senior systems leverage rather than billable hours:
+      </p>
+      <ul>
+        <li><strong>Human-in-Command Workflows:</strong> Automated engineering pipelines handle surface recon, IaC inspection, diagram drafting, and eval scaffolding. The principal architect owns every novel exploit hypothesis, boundary decision, and final sign-off.</li>
+        <li><strong>Dogfooding Standard:</strong> Internal tooling and research harnesses are built around the same strict isolation, zero-ambient-secret proxy, and telemetry principles recommended to clients.</li>
+        <li><strong>Discreet, NDA-Clean Practice:</strong> Prominence Systems publishes strictly anonymized technical patterns and independent systems research. No client schemas, confidential deployments, or employer-proprietary details are ever disclosed.</li>
+        <li><strong>Direct Accountability:</strong> You work directly with the Founder / Principal Systems Architect—no junior handoffs, no account managers, and no slideware padding.</li>
+      </ul>
+
+      <div class="callout" style="margin-block-start: 2.5rem;">
+        <h3>Ready for a sharp outside look at your agent boundaries?</h3>
+        <p>
+          Start with a focused Tier 0 walkthrough or review our published architecture blueprints.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/contact">Request Tier 0 Teardown</a>
+          <a class="btn btn-secondary" href="/research">Browse Research</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
