@@ -79,7 +79,7 @@ const isActive = (href: string) => {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    {includeTurnstile && import.meta.env.PUBLIC_TURNSTILE_SITE_KEY && (
+    {includeTurnstile && (
       <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     )}
     {cfAnalyticsToken && (

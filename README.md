@@ -80,14 +80,14 @@ prominence-systems-web/
 | Variable | Kind | Purpose |
 | :--- | :--- | :--- |
 | `NODE_VERSION` | Build text (`22`) | Ensures Astro 5 builds cleanly on Cloudflare Pages |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Build text *(pending activation)* | Public Turnstile site key rendered on `/contact` (triggers rebuild) |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Build text *(optional override)* | Public Turnstile site key rendered on `/contact` (defaults to the production widget key) |
 | `PUBLIC_CF_WEB_ANALYTICS_TOKEN` | Build text *(optional)* | Only needed if Cloudflare Web Analytics is not auto-injected at the edge |
-| `TURNSTILE_SECRET_KEY` | **Runtime Secret** *(pending activation)* | Server-side Turnstile verification in `functions/api/contact.js` |
-| `BREVO_API_KEY` | **Runtime Secret** *(pending activation)* | Brevo v3 API key used to send `/contact` submissions |
+| `TURNSTILE_SECRET_KEY` | **Runtime Secret** *(configured)* | Server-side Turnstile verification in `functions/api/contact.js` |
+| `BREVO_API_KEY` | **Runtime Secret** *(configured)* | Brevo v3 API key used to send `/contact` submissions |
 | `CONTACT_TO_EMAIL` | Runtime text *(optional)* | Defaults to `contact@prominence-systems.com` |
 | `CONTACT_FROM_EMAIL` | Runtime text *(optional)* | Defaults to `contact@prominence-systems.com` |
 
-*Until `TURNSTILE_SECRET_KEY` and `BREVO_API_KEY` are configured, `POST /api/contact` fails closed (`503`) and directs visitors to `contact@prominence-systems.com`.*
+*If `TURNSTILE_SECRET_KEY` or `BREVO_API_KEY` is unset, `POST /api/contact` fails closed (`503`) and directs visitors to `contact@prominence-systems.com`.*
 
 ---
 
