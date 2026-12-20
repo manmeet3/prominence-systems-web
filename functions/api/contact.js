@@ -141,8 +141,12 @@ export async function onRequestPost(context) {
       body: verifyBody.toString(),
     });
     verifyResult = await verifyRes.json();
-  } catch {
-    return respond({ error: 'Verification service unreachable. Please try again.' }, 502);
+  } catch (err) {
+    console.error('Turnstile verify fetch error:', err?.message || err);
+    return respond(
+      { error: 'Verification service unreachable. Please try again.', code: 'turnstile_unreachable' },
+      503
+    );
   }
 
   if (!verifyResult?.success) {
@@ -201,17 +205,27 @@ export async function onRequestPost(context) {
         htmlContent,
       }),
     });
-  } catch {
+  } catch (err) {
+    console.error('Brevo fetch error:', err?.message || err);
     return respond(
-      { error: 'Mail dispatch failed. Please email contact@prominence-systems.com directly.' },
-      502
+      {
+        error: 'Mail dispatch failed. Please email contact@prominence-systems.com directly.',
+        code: 'brevo_unreachable',
+      },
+      503
     );
   }
 
   if (!brevoRes.ok) {
+    const errText = await brevoRes.text().catch(() => '');
+    console.error('Brevo API rejected request:', brevoRes.status, errText.slice(0, 500));
     return respond(
-      { error: 'Mail dispatch failed. Please email contact@prominence-systems.com directly.' },
-      502
+      {
+        error: `Mail dispatch failed (upstream ${brevoRes.status}). Please email contact@prominence-systems.com directly.`,
+        code: 'brevo_rejected',
+        upstreamStatus: brevoRes.status,
+      },
+      503
     );
   }
 
